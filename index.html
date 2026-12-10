@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غرفة حارس الفنار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="game">
+<header class="bar">
+  <h1>غرفة حارس الفنار</h1>
+  <div class="tools">
+    <span id="timer" class="timer" aria-live="off">10:00</span>
+    <button id="hintBtn" class="ghost">تلميح (−٣٠ ثانية)</button>
+  </div>
+</header>
+
+<main>
+  <p id="stepLabel" class="step">اللغز ١ من ٥</p>
+
+  <section id="p1" class="puzzle">
+    <h2>الدرج المقفول</h2>
+    <p>الباب اتقفل وراك. دوّر في الأوضة، وكل حاجة تلاقيها هتديك رقم.</p>
+    <div class="objects">
+      <button class="obj" data-note="الساعة واقفة على ٣" data-n="3">🕰️<span>الساعة</span></button>
+      <button class="obj" data-note="الكتاب مفتوح على صفحة ٧" data-n="7">📖<span>الكتاب</span></button>
+      <button class="obj" data-note="في اللوحة ٢ سفن بس" data-n="2">🖼️<span>اللوحة</span></button>
+    </div>
+    <ul id="notes" class="notes"></ul>
+    <div class="row">
+      <input id="code" inputmode="numeric" maxlength="3" placeholder="الكود (٣ أرقام)" aria-label="الكود">
+      <button id="codeBtn">افتح</button>
+    </div>
+  </section>
+
+  <section id="p2" class="puzzle" hidden>
+    <h2>ورقة الحارس</h2>
+    <p>جوه الدرج ورقة مكتوب عليها كلمة واحدة. الحارس كان بيكتب أسراره بالمقلوب.</p>
+    <p class="paper">حاتفم</p>
+    <div class="row">
+      <input id="word" placeholder="الكلمة بعد ما تعدّلها" aria-label="الكلمة">
+      <button id="wordBtn">جرّب</button>
+    </div>
+  </section>
+
+  <section id="p3" class="puzzle" hidden>
+    <h2>لغز الظل</h2>
+    <p>على الحيطة مكتوب لغز بخط الحارس:</p>
+    <p class="paper small">بمشي معاك أينما مشيت، وبكبر لما الشمس تنزل، وبختفي في الضلمة. أنا إيه؟</p>
+    <div class="row">
+      <input id="riddle" placeholder="الإجابة" aria-label="الإجابة">
+      <button id="riddleBtn">جرّب</button>
+    </div>
+  </section>
+
+  <section id="p4" class="puzzle" hidden>
+    <h2>خزنة دفتر الرحلات</h2>
+    <p>الخزنة عليها أرقام عدد البحارة في آخر رحلات الفنار. الرقم الناقص هو الكود.</p>
+    <p class="paper">٢ ، ٦ ، ١٢ ، ٢٠ ، ؟</p>
+    <div class="row">
+      <input id="num" inputmode="numeric" maxlength="3" placeholder="الرقم الناقص" aria-label="الرقم الناقص">
+      <button id="numBtn">افتح</button>
+    </div>
+  </section>
+
+  <section id="p5" class="puzzle" hidden>
+    <h2>مصباح الفنار</h2>
+    <p>المفتاح فتح غرفة المصباح. الدفتر بيقول: «ابدأ بلون الشمس، بعده لون الخطر، بعده لون العشب، وآخرها لون البحر».</p>
+    <div class="lamps">
+      <button class="lamp" data-c="red" style="--c:#c4473a" aria-label="أحمر"></button>
+      <button class="lamp" data-c="blue" style="--c:#3a7bc4" aria-label="أزرق"></button>
+      <button class="lamp" data-c="gold" style="--c:#e8b94a" aria-label="ذهبي"></button>
+      <button class="lamp" data-c="green" style="--c:#4a9a5c" aria-label="أخضر"></button>
+    </div>
+    <p id="seqInfo" class="muted">اضغط الألوان بالترتيب.</p>
+  </section>
+
+  <p id="msg" class="msg" role="status"></p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
